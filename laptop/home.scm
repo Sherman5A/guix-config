@@ -32,6 +32,7 @@
 
 (home-environment
  (packages (list emacs-pgtk
+                 emacs-paredit
                  emacs-vterm
                  emacs-markdown-mode
                  emacs-meow
@@ -54,32 +55,67 @@
                  emacs-helpful
                  emacs-jinx
                  emacs-pinentry
-                 pinentry
-                 tree-sitter
-                 hexchat
-                 keepassxc
+                 emacs-apheleia
+                 emacs-plantuml-mode
+                 ;; config
+                 stow
+                 ;; desktop env
+                 xdg-desktop-portal
+                 xdg-desktop-portal-gtk
+                 xdg-desktop-portal-wlr
+                 xdg-utils
+                 xdg-user-dirs
                  labwc-menu-generator
+                 xfconf
+                 xfce4-settings
+                 xfce4-notifyd
+                 libei
+                 exo
                  librewolf
                  ungoogled-chromium
                  thunar
                  tumbler
                  imv
                  wlr-randr
+                 gammastep
+                 mako
+                 ;; applications
+                 plantuml
+                 pinentry
+                 keepassxc
+                 htop
+                 tree-sitter
+                 ;; compression
+                 xarchiver
+                 unzip
+                 unrar
+                 7zip
+                 ;; file explorer
+                 thunar
+                 thunar-volman
+                 tumbler
+                 ffmpegthumbnailer
+                 ;; browsers
+                 librewolf
+                 ;; media
+                 imv
+                 mpv
+                 poppler
+                 ;; font
                  font-iosevka
                  font-terminus
                  font-google-noto
                  font-google-noto-sans-cjk
                  font-openmoji
+                 font-adobe-source-code-pro
+                 ;; themes & icons
+                 qt5ct
                  papirus-icon-theme
                  arc-theme
-                 qt5ct
                  raleigh-theme
                  raleigh-olive-theme
                  hackneyed-x11-cursors
-                 font-adobe-source-code-pro
-                 gammastep
-                 gcc-toolchain
-                 htop
+                 ;; spellcheck
                  enchant
                  hunspell
                  hunspell-dict-en-gb))

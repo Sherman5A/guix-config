@@ -21,8 +21,10 @@
   #:use-module (gnu packages xfce)
   #:use-module (gnu packages xorg)
   #:use-module (gnu services base)
+  #:use-module (gnu services containers)
   #:use-module (gnu services desktop)
   #:use-module (gnu services lightdm)
+  #:use-module (gnu services networking)
   #:use-module (gnu services pm)
   #:use-module (gnu services sddm)
   #:use-module (gnu services sound)
@@ -30,6 +32,7 @@
   #:use-module (gnu services ssh)
   #:use-module (gnu services virtualization)
   #:use-module (gnu services xorg)
+  #:use-module (gnu system accounts)
   #:use-module (gnu system nss)
   #:use-module (guix utils)
   #:use-module (holo packages gtk)
@@ -103,24 +106,24 @@
               %base-user-accounts))
  ;; (groups %base-groups)
  ;; This is where we specify system-wide packages.
- (packages (append
-            (list gvfs
-                  font-terminus
-                  kanshi
-                  brightnessctl
-                  swaybg
-                  foot
-                  labwc
-                  mate-polkit
-                  sfwbar
-                  htop
-                  helix
-                  git
-                  openssh
-                  cryptsetup
-                  mesa
-                  gnupg)
-            %base-packages))
+ (packages (append (list
+		    gvfs
+                    font-terminus
+                    kanshi
+                    brightnessctl
+                    swaybg
+                    foot
+                    labwc
+                    mate-polkit
+                    sfwbar
+                    htop
+                    helix
+                    git
+                    openssh
+                    cryptsetup
+                    mesa
+                    gnupg)
+                   %base-packages))
  ;; labwc only
  ;; Uses "desktop" services, which
  ;; include the log-in service, networking with
@@ -168,7 +171,7 @@
            (service rootless-podman-service-type
                     (rootless-podman-configuration
                      (subgids (list (subid-range (name "jake"))))
-                     (subgids (list (subid-range (name "jake")))))))
+                     (subuids (list (subid-range (name "jake")))))))
           ;; (set-xorg-configuration
           ;; (xorg-configuration (keyboard-layout keyboard-layout)))
           (modify-services
