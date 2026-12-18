@@ -1,53 +1,38 @@
-
-(use-modules (guix gexp)
-      	     (guix channels)
-             (gnu home)
-             (gnu home services)
-	           (gnu home services guix)
-             (gnu home services gnupg)
-             (gnu home services shells)
-             (gnu home services ssh)
-             (gnu home services sound)
-             (gnu home services desktop)
-             (gnu packages)
-             (gnu packages package-management)
-             (gnu packages emacs)
-             (gnu packages emacs-xyz)
-             (gnu packages admin)
-             (gnu packages fonts)
-             (gnu packages gnome-xyz)
-             (gnu packages xdisorg)
-             (gnu packages xorg)
-             (gnu packages qt)
-             (gnu packages pdf)
-             (gnu packages xfce)
-             (gnu packages bittorrent)
-             (gnu packages commencement)
-             (gnu packages compression)
-             (gnu packages guile)
-             (gnu packages uml)
-             (gnu packages messaging)
-             (gnu packages password-utils)
-             (gnu packages librewolf)
-             (gnu packages chromium)
-             (gnu packages image-viewers)
-             (gnu packages video)
-             (gnu packages ncdu)
-             (gnu packages rust-apps)
-             (gnu packages wm)
-             (gnu packages freedesktop)
-             (gnu packages hunspell)
-             (gnu packages enchant)
-             (gnu packages tree-sitter)
-             (gnu packages wine)
-             (gnu packages gnupg)
-             (nongnu packages compression)
-             (holo packages gtk)
-             (holo packages wm))
+(define-module (laptop home)
+  #:use-module (gnu home)
+  #:use-module (gnu home services)
+  #:use-module (gnu home services gnupg)
+  #:use-module (gnu home services shells)
+  #:use-module (gnu packages admin)
+  #:use-module (gnu packages chromium)
+  #:use-module (gnu packages commencement)
+  #:use-module (gnu packages emacs)
+  #:use-module (gnu packages emacs-xyz)
+  #:use-module (gnu packages enchant)
+  #:use-module (gnu packages fonts)
+  #:use-module (gnu packages gnome-xyz)
+  #:use-module (gnu packages gnupg)
+  #:use-module (gnu packages guile)
+  #:use-module (gnu packages hunspell)
+  #:use-module (gnu packages image-viewers)
+  #:use-module (gnu packages librewolf)
+  #:use-module (gnu packages messaging)
+  #:use-module (gnu packages ncdu)
+  #:use-module (gnu packages password-utils)
+  #:use-module (gnu packages qt)
+  #:use-module (gnu packages rust-apps)
+  #:use-module (gnu packages tree-sitter)
+  #:use-module (gnu packages window-management)
+  #:use-module (gnu packages xdisorg)
+  #:use-module (gnu packages xfce)
+  #:use-module (gnu packages xorg)
+  #:use-module (guix gexp)
+  #:use-module (holo packages gtk)
+  #:use-module (holo packages wm))
 
 (home-environment
  (packages (list emacs-pgtk
-  	    	       emacs-paredit
+  	    	 emacs-paredit
                  emacs-vterm
                  emacs-markdown-mode
                  emacs-meow
@@ -71,7 +56,7 @@
                  emacs-jinx
                  emacs-pinentry
                  emacs-apheleia
-		             emacs-plantuml-mode
+		 emacs-plantuml-mode
                  ;; config
                  stow
                  ;; desktop env
@@ -86,6 +71,11 @@
                  xfce4-notifyd
                  libei
                  exo
+                 librewolf
+                 ungoogled-chromium
+                 thunar
+                 tumbler
+                 imv
                  wlr-randr
                  gammastep
                  mako

@@ -57,4 +57,6 @@ nm-applet >/dev/null 2>&1 &
 #	timeout 600 'wlopm --off \*' \
 #	resume 'wlopm --on \*' \
 #	before-sleep 'swaylock -f -c 000000' >/dev/null 2>&1 &
+wl-paste -t text -w xclip -selection clipboard >/dev/null 2>&1 &
+swayidle 2>*&1 &
 
