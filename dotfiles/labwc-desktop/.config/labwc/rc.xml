@@ -11,6 +11,7 @@
     <decoration>server</decoration>
     <gap>0</gap>
     <adaptiveSync>yes</adaptiveSync>
+    <xwaylandPersistence>yes</xwaylandPersistence>
   </core>
 
   <placement>
