@@ -1,51 +1,58 @@
-(use-modules (guix gexp)
-             (guix channels)
-             (gnu home)
-             (gnu home services)
-             (gnu home services guix)
-             (gnu home services gnupg)
-             (gnu home services shells)
-             (gnu home services ssh)
-             (gnu home services sound)
-             (gnu home services desktop)
-             (gnu packages)
-             (gnu packages package-management)
-             (gnu packages emacs)
-             (gnu packages emacs-xyz)
-             (gnu packages admin)
-             (gnu packages fonts)
-             (gnu packages gnome-xyz)
-             (gnu packages xdisorg)
-             (gnu packages xorg)
-             (gnu packages qt)
-             (gnu packages pdf)
-             (gnu packages xfce)
-             (gnu packages bittorrent)
-             (gnu packages commencement)
-             (gnu packages compression)
-             (gnu packages guile)
-             (gnu packages messaging)
-             (gnu packages password-utils)
-             (gnu packages librewolf)
-             (gnu packages chromium)
-             (gnu packages image-viewers)
-             (gnu packages video)
-             (gnu packages ncdu)
-             (gnu packages rust-apps)
-             (gnu packages window-management)
-             (gnu packages freedesktop)
-             (gnu packages hunspell)
-             (gnu packages enchant)
-             (gnu packages tree-sitter)
-             (gnu packages wine)
-             (gnu packages gnupg)
-             (nongnu packages mozilla)
-             (nongnu packages compression)
-             (xyz jackfaller discord)
-             (holo nongnu packages game-client)
-             (holo packages music)
-             (holo packages gtk)
-             (holo packages wm))
+;; -*- mode: scheme; -*-
+
+(define-module (desktop home)
+  #:use-module (guix gexp)
+  #:use-module (guix channels)
+  #:use-module (gnu services containers)
+  #:use-module (gnu home)
+  #:use-module (gnu home services)
+  #:use-module (gnu home services guix)
+  #:use-module (gnu home services gnupg)
+  #:use-module (gnu home services shells)
+  #:use-module (gnu home services ssh)
+  #:use-module (gnu home services sound)
+  #:use-module (gnu home services desktop)
+  #:use-module (gnu home services containers)
+  #:use-module (gnu packages)
+  #:use-module (gnu packages package-management)
+  #:use-module (gnu packages emacs)
+  #:use-module (gnu packages emacs-xyz)
+  #:use-module (gnu packages admin)
+  #:use-module (gnu packages fonts)
+  #:use-module (gnu packages gnome-xyz)
+  #:use-module (gnu packages xdisorg)
+  #:use-module (gnu packages xorg)
+  #:use-module (gnu packages qt)
+  #:use-module (gnu packages pdf)
+  #:use-module (gnu packages xfce)
+  #:use-module (gnu packages bittorrent)
+  #:use-module (gnu packages commencement)
+  #:use-module (gnu packages containers)
+  #:use-module (gnu packages compression)
+  #:use-module (gnu packages guile)
+  #:use-module (gnu packages messaging)
+  #:use-module (gnu packages password-utils)
+  #:use-module (gnu packages librewolf)
+  #:use-module (gnu packages chromium)
+  #:use-module (gnu packages image-viewers)
+  #:use-module (gnu packages video)
+  #:use-module (gnu packages ncdu)
+  #:use-module (gnu packages rust-apps)
+  #:use-module (gnu packages window-management)
+  #:use-module (gnu packages freedesktop)
+  #:use-module (gnu packages hunspell)
+  #:use-module (gnu packages enchant)
+  #:use-module (gnu packages tree-sitter)
+  #:use-module (gnu packages wine)
+  #:use-module (gnu packages gnupg)
+  #:use-module (nongnu packages mozilla)
+  #:use-module (nongnu packages compression)
+  #:use-module (xyz jackfaller discord)
+  #:use-module (desktop services containers)
+  #:use-module (holo nongnu packages game-client)
+  #:use-module (holo packages music)
+  #:use-module (holo packages gtk)
+  #:use-module (holo packages wm))
 
 (home-environment
  (packages (list emacs-pgtk
@@ -83,6 +90,8 @@
                  xdg-desktop-portal-wlr
                  xdg-utils
                  xdg-user-dirs
+                 xclip
+                 wl-clipboard
                  labwc-menu-generator
                  xfconf
                  xfce4-settings
@@ -92,7 +101,9 @@
                  exo
                  wlr-randr
                  gammastep
+                 swayidle
                  ;; applications
+                 guix-compose
                  pinentry
                  keepassxc
                  htop
@@ -203,5 +214,10 @@
               (extra-content "
 allow-emacs-pinentry
 allow-loopback-pinentry
-"))))
+")))
+    (service home-oci-service-type
+             (for-home
+              (oci-configuration
+               (runtime 'podman))))
+    home-oci-adb-free-service)
    %base-home-services)))
