@@ -25,6 +25,7 @@
   #:use-module (gnu services desktop)
   #:use-module (gnu services lightdm)
   #:use-module (gnu services networking)
+  #:use-module (gnu services pam-mount)
   #:use-module (gnu services pm)
   #:use-module (gnu services sddm)
   #:use-module (gnu services sound)
@@ -43,6 +44,20 @@
 (define %default-console-font
   ;; #~(file-append font-terminus "/share/consolefonts/ter-132n.psf.gz")
   #~(string-append #+font-terminus "/share/consolefonts/ter-132n.psf.gz"))
+
+(define pam-mount-rules
+  `((debug (@ (enable "0")))
+    (path ,(file-append util-linux "/sbin:")
+          ,(file-append btrfs-progs "/bin:")
+          ,(file-append e2fsprogs "/sbin"))
+    (fsck ,(file-append util-linux "/sbin/fsck -p %(FSCKTARGET)"))
+    (volume (@ (user "jake")
+               (fstype "btrfs")
+               (path "/dev/disk/by-uuid/2948c216-2805-45b5-a056-89ad354ff0d5")
+               (mountpoint "~/mnt/local/hdd")
+               (options "defaults,compress=zstd,autodefrag")))
+    (mkmountpoint (@ (enable "1")
+                     (remove "true")))))
 
 (operating-system
  (kernel linux)
@@ -107,7 +122,7 @@
  ;; (groups %base-groups)
  ;; This is where we specify system-wide packages.
  (packages (append (list
-		    gvfs
+                    gvfs
                     font-terminus
                     kanshi
                     brightnessctl
@@ -171,7 +186,10 @@
            (service rootless-podman-service-type
                     (rootless-podman-configuration
                      (subgids (list (subid-range (name "jake"))))
-                     (subuids (list (subid-range (name "jake")))))))
+                     (subuids (list (subid-range (name "jake"))))))
+           (service pam-mount-service-type
+                    (pam-mount-configuration
+                     (rules pam-mount-rules))))
           ;; (set-xorg-configuration
           ;; (xorg-configuration (keyboard-layout keyboard-layout)))
           (modify-services
